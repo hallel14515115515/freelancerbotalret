@@ -21,11 +21,34 @@ export function parseReddit(xml, subreddit, { onlyHiringPosts = true } = {}) {
     }));
 }
 
+// Reddit sometimes refuses one address but accepts another, so a few are tried in order.
+function feedUrls(sub) {
+  const s = encodeURIComponent(sub);
+  return [
+    `https://www.reddit.com/r/${s}/new/.rss`,
+    `https://www.reddit.com/r/${s}/new.rss`,
+    `https://old.reddit.com/r/${s}/new/.rss`,
+    `https://www.reddit.com/r/${s}/.rss`,
+  ];
+}
+
 export async function fetchReddit(cfg) {
   const all = [];
+  const errors = [];
   for (const sub of cfg.subreddits || []) {
-    const xml = await fetchText(`https://www.reddit.com/r/${encodeURIComponent(sub)}/new/.rss?limit=50`);
-    all.push(...parseReddit(xml, sub, cfg));
+    let ok = false;
+    for (const url of feedUrls(sub)) {
+      try {
+        const xml = await fetchText(url, { headers: { Accept: "application/atom+xml, application/rss+xml, text/xml" } });
+        all.push(...parseReddit(xml, sub, cfg));
+        ok = true;
+        break;
+      } catch (err) {
+        errors.push(`r/${sub}: ${err.message.split(" for ")[0]}`);
+      }
+    }
+    if (!ok) console.warn(`reddit r/${sub}: all addresses refused`);
   }
+  if (all.length === 0 && errors.length) throw new Error(errors.slice(0, 4).join("; "));
   return all;
 }

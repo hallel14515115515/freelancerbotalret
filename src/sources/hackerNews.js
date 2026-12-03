@@ -9,7 +9,7 @@ export function findFreelancerThread(storiesJson) {
 
 export function parseHnComments(commentsJson, threadId) {
   return (commentsJson.hits || [])
-    .filter((c) => /^\s*(<p>)?\s*seeking freelancer/i.test(c.comment_text || ""))
+    .filter((c) => /seeking\s+freelancer/i.test(stripHtml(c.comment_text || "").slice(0, 60)))
     .map((c) => {
       const text = stripHtml(c.comment_text);
       const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -32,7 +32,12 @@ export function parseHnComments(commentsJson, threadId) {
 export async function fetchHackerNews() {
   const stories = await fetchJson(`${API}/search_by_date?tags=story,author_whoishiring&hitsPerPage=10`);
   const thread = findFreelancerThread(stories);
-  if (!thread) return [];
-  const comments = await fetchJson(`${API}/search_by_date?tags=comment,story_${thread.objectID}&hitsPerPage=200`);
-  return parseHnComments(comments, thread.objectID);
+  if (!thread) {
+    console.log(`hackerNews: no "Seeking freelancer" thread among: ${(stories.hits || []).map((h) => h.title).join(" | ")}`);
+    return [];
+  }
+  const comments = await fetchJson(`${API}/search_by_date?tags=comment,story_${thread.objectID}&hitsPerPage=500`);
+  const posts = parseHnComments(comments, thread.objectID);
+  console.log(`hackerNews: thread "${thread.title}" has ${(comments.hits || []).length} comments, ${posts.length} are SEEKING FREELANCER`);
+  return posts;
 }
