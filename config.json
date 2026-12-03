@@ -12,7 +12,8 @@
   ],
   "exclude": [
     "[for hire]", "for hire]", "unpaid", "no pay", "free work", "equity only", "rev share", "revenue share only",
-    "intern", "internship", "full-time", "full time position", "senior engineer", "10+ years"
+    "intern", "internship", "full-time", "full time position", "10+ years",
+    "senior", "staff engineer", "principal", "founding engineer", "lead engineer", "tech lead", "head of", "cto"
   ],
   "scamWords": [
     "telegram", "whatsapp", "crypto", "usdt", "bitcoin", "gift card", "upfront fee", "registration fee",
