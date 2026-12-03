@@ -1,0 +1,31 @@
+// Reddit: reads each subreddit's public RSS feed (newest posts).
+import { fetchText, parseFeed, stripHtml, toDate } from "../util.js";
+
+// Keeps posts from people who want to HIRE someone (not people offering their own services).
+export function isHiringPost(title) {
+  if (/\[\s*for\s*hire\s*\]/i.test(title)) return false;
+  if (/\[\s*hiring\s*\]/i.test(title)) return true;
+  return /\b(hiring|looking for|need(ed)?|seeking)\b/i.test(title);
+}
+
+export function parseReddit(xml, subreddit, { onlyHiringPosts = true } = {}) {
+  return parseFeed(xml)
+    .filter((e) => !onlyHiringPosts || isHiringPost(e.title))
+    .map((e) => ({
+      id: `reddit:${e.id}`,
+      source: `Reddit r/${subreddit}`,
+      title: e.title,
+      text: stripHtml(e.html),
+      url: e.link,
+      createdAt: toDate(e.date),
+    }));
+}
+
+export async function fetchReddit(cfg) {
+  const all = [];
+  for (const sub of cfg.subreddits || []) {
+    const xml = await fetchText(`https://www.reddit.com/r/${encodeURIComponent(sub)}/new/.rss?limit=50`);
+    all.push(...parseReddit(xml, sub, cfg));
+  }
+  return all;
+}

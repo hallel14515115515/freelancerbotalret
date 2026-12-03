@@ -1,0 +1,16 @@
+{
+  "name": "freelance-alerts",
+  "version": "1.0.0",
+  "description": "Alerts you the moment someone posts that they need a website or an app, with a ready-to-edit reply draft.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "watch": "node src/index.js --watch",
+    "test-alert": "node src/index.js --test-alert",
+    "test": "node --test test/bot.test.js"
+  }
+}

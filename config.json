@@ -1,0 +1,37 @@
+{
+  "yourName": "",
+  "portfolioUrl": "https://quotecraftaii.netlify.app",
+  "skills": "Next.js, React, Tailwind and Supabase",
+
+  "keywords": [
+    "website", "web site", "webpage", "web page", "landing page", "homepage", "web app", "webapp",
+    "wordpress", "shopify", "wix", "webflow", "online store", "e-commerce", "ecommerce",
+    "mobile app", "android app", "ios app", "iphone app", "app developer", "build an app", "build me an app",
+    "react", "next.js", "nextjs", "frontend", "front-end", "full stack", "fullstack", "flutter", "react native",
+    "אתר", "דף נחיתה", "אפליקציה", "חנות אינטרנטית"
+  ],
+  "exclude": [
+    "[for hire]", "for hire]", "unpaid", "no pay", "free work", "equity only", "rev share", "revenue share only",
+    "intern", "internship", "full-time", "full time position", "senior engineer", "10+ years"
+  ],
+  "scamWords": [
+    "telegram", "whatsapp", "crypto", "usdt", "bitcoin", "gift card", "upfront fee", "registration fee",
+    "send money", "check deposit", "cashier check", "training fee", "pay to start", "dm me on discord"
+  ],
+
+  "sources": {
+    "reddit": {
+      "enabled": true,
+      "subreddits": ["forhire", "freelance_forhire", "jobbit", "hiring", "DesignJobs"],
+      "onlyHiringPosts": true
+    },
+    "hackerNews": { "enabled": true },
+    "freelancer": { "enabled": true, "queries": ["website", "landing page", "mobile app", "web app", "wordpress", "react"] },
+    "remoteOk": { "enabled": false },
+    "weWorkRemotely": { "enabled": false }
+  },
+
+  "maxAlertsPerRun": 10,
+  "maxPostAgeHours": 24,
+  "watchEveryMinutes": 5
+}

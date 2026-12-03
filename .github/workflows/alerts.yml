@@ -1,0 +1,55 @@
+name: Freelance alerts
+
+on:
+  schedule:
+    - cron: "*/10 * * * *" # every 10 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+    inputs:
+      test_alert:
+        description: "Send one TEST alert to your phone (to check the setup)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: freelance-alerts
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # remembers which posts were already sent
+      - name: Restore memory
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: seen-${{ github.run_id }}
+          restore-keys: seen-
+
+      - name: Check for new posts
+        run: |
+          if [ "${{ inputs.test_alert }}" = "true" ]; then
+            node src/index.js --test-alert
+          else
+            node src/index.js
+          fi
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FREELANCER_TOKEN: ${{ secrets.FREELANCER_TOKEN }}
+
+      - name: Save memory
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: seen-${{ github.run_id }}
