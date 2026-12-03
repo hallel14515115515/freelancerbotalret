@@ -13,9 +13,9 @@
 
 | מקור | איך | מופעל |
 |---|---|---|
-| Reddit (r/forhire, r/freelance_forhire, r/jobbit, r/hiring, r/DesignJobs) | RSS ציבורי | כן |
-| Hacker News, השרשור החודשי "Seeking freelancer" | API רשמי | כן |
-| Freelancer.com | API רשמי | כן |
+| Freelancer.com | API רשמי | כן (עובד) |
+| Hacker News, השרשור החודשי "Who is hiring", רק הצעות freelance / contract / part-time | API רשמי | כן (עובד) |
+| Reddit (r/forhire, r/freelance_forhire, r/jobbit, r/hiring, r/DesignJobs) | API רשמי, צריך מפתח חינמי (ראו למטה) | רק עם מפתח |
 | RemoteOK, We Work Remotely | פידים ציבוריים, בעיקר משרות ארוכות | כבוי (אפשר להפעיל ב־`config.json`) |
 
 **פייסבוק:** אין דרך חוקית שבוט יקרא קבוצות. במקום זה: באפליקציית פייסבוק נכנסים לקבוצה → **התראות** → **כל הפוסטים**.
@@ -56,6 +56,7 @@ $env:NTFY_TOPIC="alerts-x7k2p9q4m1"; npm run watch
 | `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | בוט טלגרם (יוצרים דרך @BotFather) |
 | `DISCORD_WEBHOOK_URL` | ערוץ בשרת דיסקורד שלך → Edit Channel → Integrations → Webhooks |
 | `FREELANCER_TOKEN` | לא חובה. טוקן API מ־Freelancer.com, אם המקור לא עובד בלעדיו |
+| `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` | מפעיל את Reddit. ב־reddit.com/prefs/apps לוחצים "create another app", בוחרים **script**, ומעתיקים את ה־id (מתחת לשם) ואת ה־secret |
 
 ## התאמה אישית (`config.json`)
 - `yourName`: השם שיופיע בסוף הטיוטה

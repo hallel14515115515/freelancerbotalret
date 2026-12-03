@@ -1,0 +1,5 @@
+{"hits":[
+{"objectID":"500","parent_id":40000001,"created_at_i":REPLACE_EPOCH,"comment_text":"Acme Bakery | Frontend Developer | REMOTE | Contract<p>We need someone to rebuild our website in Next.js. 2 month contract."},
+{"objectID":"501","parent_id":40000001,"created_at_i":REPLACE_EPOCH,"comment_text":"BigCorp | Senior Engineer | Onsite | Full-time<p>Join our platform team."},
+{"objectID":"502","parent_id":500,"created_at_i":REPLACE_EPOCH,"comment_text":"Is this contract open to Europe?"}
+]}

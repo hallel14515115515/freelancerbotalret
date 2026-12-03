@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseReddit, isHiringPost } from "../src/sources/reddit.js";
-import { findFreelancerThread, parseHnComments } from "../src/sources/hackerNews.js";
+import { parseReddit, parseRedditApi, isHiringPost } from "../src/sources/reddit.js";
+import { findFreelancerThread, findHiringThread, parseHnComments, parseHiringComments } from "../src/sources/hackerNews.js";
 import { parseFreelancer } from "../src/sources/freelancer.js";
 import { parseRemoteOk } from "../src/sources/jobBoards.js";
 import { matches, kindOf, isHebrew } from "../src/filter.js";
@@ -41,6 +41,24 @@ test("hacker news: finds the freelancer thread and SEEKING FREELANCER comments o
   assert.equal(posts.length, 1);
   assert.equal(posts[0].url, "https://news.ycombinator.com/item?id=40000100");
   assert.match(posts[0].text, /React developer/);
+});
+
+test("hacker news: 'Who is hiring' keeps only top-level freelance/contract posts", () => {
+  const thread = findHiringThread(JSON.parse(fixture("hn_stories.json")));
+  assert.equal(thread.objectID, "40000001");
+  const posts = parseHiringComments(JSON.parse(fixture("hn_hiring.json")), thread.objectID);
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].url, "https://news.ycombinator.com/item?id=500");
+  assert.match(posts[0].title, /rebuild our website/);
+  assert.ok(matches(posts[0], config));
+});
+
+test("reddit API: parses posts and drops [For Hire]", () => {
+  const posts = parseRedditApi(JSON.parse(fixture("reddit_api.json")), "forhire");
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].id, "reddit:t3_x1");
+  assert.equal(posts[0].url, "https://www.reddit.com/r/forhire/comments/x1/hiring_shopify/");
+  assert.equal(kindOf(posts[0]), "store");
 });
 
 test("freelancer: parses projects with budget and link", () => {
